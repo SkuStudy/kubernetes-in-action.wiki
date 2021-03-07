@@ -44,7 +44,7 @@
 
 #### 11.4.1 etcd의 유효성 보장
 - 모든 구성요소가 API 서버를 통해서 etcd를 접근
-- API 서버에서 낙관적 잠근 (positive lock) 메커니즘으로 상태 업테이트
+- API 서버에서 낙관적 잠근 (optimistic lock) 메커니즘으로 상태 업테이트
 - 오류 발생 가능성을 줄이고 일관성 유지  
 #### 11.4.2 etcd 가용성
 ![KakaoTalk_Photo_2021-03-06-14-18-44](https://user-images.githubusercontent.com/26866812/110196289-e9e8d600-7e86-11eb-9a82-8e2bb8ba7d60.jpeg)
