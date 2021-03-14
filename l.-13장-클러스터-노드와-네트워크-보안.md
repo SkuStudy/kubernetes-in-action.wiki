@@ -84,7 +84,10 @@
 
 ## 13.2.6 프로세스가 컨테이너의 파일시스템에 쓰는 것 방지
 * 컨테이너가 컨테이너의 파일시스템에 쓰지 못하게 하고 마운트된 볼륨에만 쓰도록 할 수 있다.
-* 보안상의 이유로 필요하다. -> ?
+* 보안상의 이유로 필요하다. 
+   * 컨테이너의 root에 있는 중요 파일에 쓰기 접근하지 못하게 하기 위함이다. 
+   * 잘못 접근하면 컨테이너 시스템에 문제가 될 수 있다. 
+   * 따라서 유지해야하는 정보(주로 애플리케이션) 만 마운트된 불륨에 저장하도록 하는것이다.
 * https://github.com/luksa/kubernetes-in-action/blob/master/Chapter13/pod-with-readonly-filesystem.yaml
 
 ## 13.2.7 컨테이너가 다른 사용자로 실행될 때 볼륨 공유
@@ -144,15 +147,4 @@
 * tenant:manning 레이블이 지정된 네임스페이스에서 실행 중인 파드만 Shopping-cart 마이크로서비스에 액세스하도록 보장하는 예제
 
 ![Image from iOS (4)](https://user-images.githubusercontent.com/25604495/111063172-84cd5a00-84f0-11eb-81fa-30f17f551d14.jpg)
-
-
-
-
-
-
-
-
-
-
-
 
