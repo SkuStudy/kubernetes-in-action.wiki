@@ -110,7 +110,8 @@
 * https://github.com/luksa/kubernetes-in-action/blob/master/Chapter13/psp-must-run-as.yaml
 
 ## 13.3.3 allowed, default, disallowed 기능 구성
-* 컨테이너의 기능을 사용하거나, 사용하지 못하도록 영향을 주는 필드
+* 컨테이너의 기능을 사용하거나, 사용하지 못하도록 영향을 주는 필드  
+
 |allowedCapabilities|defaultAddCapabilities|requiredDropCapabilities|
 |:---:|:---:|:---:|
 |컨테이너에 어떤 기능을 추가할지 명시|배포되는 컨테이너에 해당 기능 추가|컨테이너에서 해당 기능을 제거|
