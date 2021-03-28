@@ -51,16 +51,16 @@
 apiVersion: v1
 kind: Pod
 metadata:
-	name: requests-pod
+ name: requests-pod
 spec:
-	containers:
-- image: busybox
-	command: ["dd", "if=/dev/zero", "of=/dev/null"]
-	name: main
-	resoures:
-		requests:
-			cpu: 200m  //하나의 컨테이너는 200밀리코어를 요청한다. (하나의 CPU 코어 시간의 1/5이다.)
-			memory: 10Mi   //컨테이너는 10Mi의 메모리를 요청한다.
+ containers:
+-image: busybox
+ command: ["dd", "if=/dev/zero", "of=/dev/null"]
+ name: main
+resoures:
+ requests:
+  cpu: 200m  //하나의 컨테이너는 200밀리코어를 요청한다. (하나의 CPU 코어 시간의 1/5이다.)
+  memory: 10Mi   //컨테이너는 10Mi의 메모리를 요청한다.
 ```
 
 CPU 요청을 지정하지 않으면 컨테이너에서 실행 중인 프로세스에 할당되는 CPU 시간에 신경 쓰지 않는다는 것과 같다. 
