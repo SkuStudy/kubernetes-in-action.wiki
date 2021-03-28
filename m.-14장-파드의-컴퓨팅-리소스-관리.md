@@ -153,16 +153,16 @@ CPU는 압축이 가능한 리소스이기 때문에 프로세스에 부정적�
 apiVersion:V1
 kind: Pod
 metadata:
-	name: limited-pod
+ name: limited-pod
 spec:
-	containers:
-	- image: busybox
-		command:["dd", "if=/dev/zero","of=/dev/null"]
-		name: main
-		resource:
-		limits:
-		cpu: 1
-		memory: 20Mi
+ containers:
+ - image: busybox
+   command:["dd", "if=/dev/zero","of=/dev/null"]
+   name: main
+   resource:
+   limits:
+   cpu: 1
+   memory: 20Mi
 ```
 
 컨테이너 내부에 실행중인 프로세스는 CPU 1코어와 메모리 20Mi 이상을 사용할 수 없도록 설정
@@ -283,38 +283,38 @@ LimitRnage 리소스는 LimitRanger 어드미션 컨트롤러 플로그인에서
 apiVersion: V1
 kind: LimitRange
 metadata:
-	name: example
+ name: example
 spec: 
-	limits:
-	- type: Pod
-		min: 
-			cpu: 50m
-			memory: 5Mi
-		max:
-			cpu: 1
-			memory: 1Gi
-
-	- type: Container
-		defaultRequest: 
-			cpu: 100m
-			memory: 10Mi
-		defalut:
-			cpu: 200m
-			memory: 100Mi
-		min: 
-			cpu: 50m
-			memory: 5Mi
-		max:
-			cpu: 50m
-			memory: 5Mi
-		maxLimitRequestRatio:
-			cpu: 4
-			memory: 10
-	- type: PersistenVolumeClaim
-		min:
-			storage: 1Gi
-		max:
-			storage: 10Gi
+ limits:
+ - type: Pod
+   min: 
+     cpu: 50m
+     memory: 5Mi
+   max:
+     cpu: 1
+     memory: 1Gi
+ 
+ - type: Container 
+   defaultRequest: 
+     cpu: 100m
+     memory: 10Mi
+   defalut:
+     cpu: 200m
+     memory: 100Mi
+   min: 
+     cpu: 50m
+     memory: 5Mi
+   max:
+     cpu: 50m
+     memory: 5Mi
+   maxLimitRequestRatio:
+     cpu: 4
+     memory: 10
+ - type: PersistenVolumeClaim
+   min:
+     storage: 1Gi
+   max:
+     storage: 10Gi
 ```
 
 ## 14.4.3 강제 리소스 제한
