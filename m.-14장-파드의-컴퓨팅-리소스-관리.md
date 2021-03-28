@@ -323,8 +323,8 @@ spec:
 
 ```yaml
 resources:
-	requests:
-		cpu: 2
+  requests:
+    cpu: 2
 ```
 
 최대 CPU를 통과하려면 컨테이너의 요청 합이 CPU 두 개보다 적게 요청해야한다.
@@ -356,13 +356,13 @@ LimiteRange는 개별 파드에만 적용되지만 클러스터 관리자는 네
 apiVersion: v1
 kind: ResourceQouta
 metadata: 
-	name: cpu-and-mem
+  name: cpu-and-mem
 spec:
-	hard:
-		requests.cpu: 400m
-		requests.memory: 200Mi
-		limits.cpu: 600m
-		limits.memory: 500Mi
+  hard:
+    requests.cpu: 400m
+    requests.memory: 200Mi
+    limits.cpu: 600m
+    limits.memory: 500Mi
 ```
 
 각 리소스의 합계를 정의하는 대신 CPU 및 메모리에 대한 요청과 제한에 대한 별도의 합계를 정의
@@ -383,12 +383,12 @@ LimitRange의 구조와는 다르게 모든 리소스에 관한 요청과 제한
 apiVersion: v1
 kind: ResourceQouta
 metadata: 
-	name: storage
+  name: storage
 spec:
-	hard:
-		requests.storage: 500Gi
-		ssd.storageclass.storge.k8s.io/requests.storage: 300Gi
-		standard.storageclass.storage.k8s.io/requests.storage: 1Ti
+  hard:
+    requests.storage: 500Gi
+    ssd.storageclass.storge.k8s.io/requests.storage: 300Gi
+    standard.storageclass.storage.k8s.io/requests.storage: 1Ti
 ```
 
 ## 14.5.3 생성 가능한 오브젝트 수 제한
